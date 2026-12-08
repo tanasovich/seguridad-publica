@@ -1,1 +1,3 @@
 forgejo
+certificates/*.crt
+certificates/*.key
