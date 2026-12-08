@@ -1,3 +1,5 @@
 forgejo
 certificates/*.crt
 certificates/*.key
+certificates/*.csr
+certificates/*.srl
