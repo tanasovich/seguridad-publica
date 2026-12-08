@@ -1,9 +1,17 @@
 services:
+  makima-proxy:
+    image: nginx:trixie
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - 8000:80
   kishibe-git:
     image: codeberg.org/forgejo/forgejo:17
     environment:
       - USER_UID=1000
       - USER_GID=1000
+      - FORGEJO__server__DOMAIN=git.public-safety.local
+      - FORGEJO__server__ROOT_URL=http://git.public-safety.local:8000/
     restart: always
     volumes:
       - ./forgejo:/data
