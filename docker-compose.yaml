@@ -5,6 +5,9 @@ services:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
     ports:
       - 8000:80
+    depends_on:
+      - kishibe-git
+      - pochita-core
   kishibe-git:
     image: codeberg.org/forgejo/forgejo:17
     environment:
